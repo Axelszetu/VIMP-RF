@@ -5,7 +5,7 @@ if(FALSE){
 
 #Temporary implementation with made-up effect sizes
 sim_OHCA_ECG_data <- function(n = 100, effects_first_order, effects_interactions = NULL){
-  data <- synthesize_ECG_OHCA_Rcode(n)
+  data <- synthesize_ECG_OHCA_Rcode_full(n)
   binary_covars <- setdiff(names(data), c("ecg_age", "time.event.0", "time.event.1",
                                          "time.event.2", "study_time_num", "new_event"))
   data1 <- data[, ..binary_covars]

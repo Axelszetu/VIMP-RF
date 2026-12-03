@@ -1,4 +1,4 @@
-s <- function(n){
+synthesize_ECG_OHCA_Rcode_full <- function(n){
     sim_model <- lava::lvm()
 lava::distribution(sim_model,~sex) <- lava::binomial.lvm(p=0.477006062208983)
 lava::distribution(sim_model,~time.event.0) <- lava::coxWeibull.lvm(scale=6.4209949251783e-06,shape=1.57523323397854)
@@ -96,6 +96,6 @@ lava::distribution(sim_model,~hypertension) <- lava::binomial.lvm(p=0.2020586444
 lava::regression(sim_model,hypertension~cong_hd+sex) <- c(0.204846651031744,0.030244291055391)
 lava::distribution(sim_model,~cong_hd) <- lava::binomial.lvm(p=0.000380611697627311)
 lava::regression(sim_model,cong_hd~sex) <- c(-0.0613559456408788)
-d <- sim(sim_model, n)
+d <- lava::sim(sim_model, n)
     data.table::setDT(d)
     }
