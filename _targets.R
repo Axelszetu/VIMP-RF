@@ -65,6 +65,12 @@ list(
     })
   ),
   tar_target(
+    name = IPA_rsf,
+    command = lapply(ipa_covariate_sets, function(covars) {
+      get_rsf_IPA(data = IPA_comparison_data, covars = covars, settings = c(42, 200, 100))
+    })
+  ),
+  tar_target(
     name = rf_IPA_data,
     command = {
       five_years <- 5 * 365.25
