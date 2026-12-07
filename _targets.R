@@ -184,5 +184,36 @@ list(
       )
     },
     pattern = map(rf_tuning_grid)
+  ),
+  tar_target(
+    name = rf_tuning_run,
+    command = seq_len(10L)
+  ),
+  tar_target(
+    name = rf_tuning_simulated_data,
+    command = list(
+      run = rf_tuning_run,
+      data = sim_OHCA_ECG_data(40000L, effects_first_order, effects_interactions)
+    ),
+    pattern = map(rf_tuning_run),
+    iteration = "list"
+  ),
+  tar_target(
+    name = rf_tuning_results_paired,
+    command = {
+      results <- run_rf_repetitions(
+        data = rf_tuning_simulated_data$data,
+        k = 1L,
+        ntree = rf_tuning_grid$ntree,
+        mtry = rf_tuning_grid$mtry,
+        nodesize = rf_tuning_grid$nodesize,
+        model_covars = covar_no_age,
+        rank_covars = abnorm_cols,
+        include_brier = TRUE
+      )
+      results$run <- rf_tuning_simulated_data$run
+      data.frame(rf_tuning_grid, results)
+    },
+    pattern = cross(rf_tuning_simulated_data, rf_tuning_grid)
   )
 )
