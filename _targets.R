@@ -10,6 +10,39 @@ tar_source("R")
 
 list(
   tar_target(
+    name = null_importance_correlation,
+    command = {
+      sample_size <- 5000L
+      run_null_importance_correlation(
+        target_correlations = c(0, 0.1, 0.2, 0.3),
+        baseline_prevalence = 0.20,
+        sample_size = sample_size,
+        n_runs = 1000L,
+        mtry = 5L,
+        nodesize = round(sqrt(sample_size)),
+        output_dir = file.path("Output", "null-importance-pipeline")
+      )
+    },
+    packages = c("randomForestSRC", "dplyr", "ggplot2"),
+    format = "file"
+  ),
+  tar_target(
+    name = null_importance_prevalence,
+    command = {
+      sample_size <- 5000L
+      run_null_importance_prevalence(
+        null_prevalence = c(X2 = 0.01, X3 = 0.05, X4 = 0.20, X5 = 0.50),
+        sample_size = sample_size,
+        n_runs = 1000L,
+        mtry = 5L,
+        nodesize = round(sqrt(sample_size)),
+        output_dir = file.path("Output", "null-importance-pipeline")
+      )
+    },
+    packages = c("randomForestSRC", "dplyr", "ggplot2"),
+    format = "file"
+  ),
+  tar_target(
     name = simulated_data,
     command = {
       sim_OHCA_ECG_data(1000, effects_first_order, effects_interactions)
@@ -67,7 +100,7 @@ list(
   tar_target(
     name = IPA_rsf,
     command = lapply(ipa_covariate_sets, function(covars) {
-      get_rsf_IPA(data = IPA_comparison_data, covars = covars, settings = c(42, 200, 100))
+      get_rsf_IPA(data = IPA_comparison_data, covars = covars, settings = c(21, 200, 100))
     })
   ),
   tar_target(
