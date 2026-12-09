@@ -98,6 +98,10 @@ list(
     })
   ),
   tar_target(
+    name = rsf_full,
+    command = fit_rsf_full(data_full, covar)
+  ),
+  tar_target(
     name = IPA_rsf,
     command = lapply(ipa_covariate_sets, function(covars) {
       get_rsf_IPA(data = IPA_comparison_data, covars = covars, settings = c(21, 200, 100))
